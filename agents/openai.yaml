@@ -1,0 +1,6 @@
+interface:
+  display_name: "Agent Skill Checker"
+  short_description: "Review one Agent Skill for common problems"
+  default_prompt: "Use $agent-skill-checker to review this Skill directory without modifying it."
+policy:
+  allow_implicit_invocation: true
