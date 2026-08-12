@@ -63,7 +63,12 @@ certification, or proof that a Skill is safe.
 10. Perform one semantic review. Apply every portable rule and every selected
     profile rule once. Cite target-relative evidence for each finding; record
     unresolved meaning as `not-assessable` instead of guessing.
-11. Deduplicate only findings with the same rule, file, line, and evidence.
+11. Consolidate one causal problem into one primary finding. Add a separate
+    rule finding only when it has independent target evidence and an
+    independent impact or remediation. Preserve deterministic findings exactly.
+    For the same fact and evidence boundary, emit either a semantic finding or
+    `not-assessable`, never both; independent facts may receive independent
+    dispositions.
 12. Read [the report contract](references/report-schema.md), calculate the
     bounded status, and render the selected format from one normalized report.
 
@@ -73,6 +78,8 @@ certification, or proof that a Skill is safe.
   declared grammar and access boundary.
 - Semantic findings are agent inferences supported by quoted target evidence.
 - `not-assessable` records the evidence needed to decide an applicable rule.
+- One unknown fact cannot support both a defect inference and an
+  `not-assessable` disposition within the same evidence boundary.
 - Inspector limitations remain unchanged in the final report.
 - Missing behavioral evidence is not itself a finding.
 

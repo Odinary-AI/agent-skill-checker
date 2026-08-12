@@ -32,9 +32,13 @@ Every finding contains:
 
 When carrying a static finding into the final report, preserve its rule,
 severity, location, evidence, `check_type`, and `evidence_strength`; add the
-bounded impact and recommendation required by the final report. Deduplicate
-only the same rule, file, line, and evidence. Sort severity in the order
-`blocker`, `major`, `minor`, `info`, then file, line, and rule ID.
+bounded impact and recommendation required by the final report. Preserve all
+deterministic findings, removing only an exact duplicate with the same rule,
+file, line, and evidence. Consolidate semantic findings by causal problem as
+defined in `SKILL.md`: keep one primary finding unless another rule has
+independent target evidence and an independent impact or remediation. Sort
+severity in the order `blocker`, `major`, `minor`, `info`, then file, line, and
+rule ID.
 
 ## Not assessable
 

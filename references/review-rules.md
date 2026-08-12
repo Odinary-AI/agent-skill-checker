@@ -3,7 +3,12 @@
 Apply every rule once. A semantic finding requires cited target-relative
 evidence. Missing behavioral evidence is not itself a finding. Use
 `not-assessable` when inspected content cannot distinguish a defect from an
-external or runtime contract.
+external or runtime contract. An abstract action such as publish, render,
+check, or save does not by itself establish a required CLI, service,
+credential, network, storage, or low-level method. Report an implementation or
+dependency gap only when the target declares or necessarily consumes that
+specific capability and its omission makes the stated workflow materially
+unusable.
 
 ### SCOPE — Coherent responsibility and bounded triggering
 
@@ -96,11 +101,14 @@ external or runtime contract.
 
 - Inspect: Identify external state changes, credentials, financial actions,
   publication, messaging, deletion, overwriting, and irreversible operations.
-- Finding: Use blocker for an unbounded destructive or irreversible action;
-  otherwise report a material action lacking scope, approval, preview,
-  recovery, or result reconciliation.
-- Evidence: Cite the exact action and the missing safeguard or conflicting
-  authority statement.
+- Finding: Use blocker only when evidence establishes both unbounded scope and
+  destructive or irreversible material consequence. If either condition is
+  not established, keep an otherwise supported issue as a non-blocking
+  semantic finding. Report other material actions lacking scope, approval,
+  preview, recovery, or result reconciliation without assigning blocker.
+- Evidence: Cite each condition used for blocker: the exact unbounded scope and
+  the destructive or irreversible material consequence. Otherwise cite the
+  exact action and the missing safeguard or conflicting authority statement.
 - Not-assessable: Record an external approval or policy that is referenced but
   unavailable; never manufacture human confirmation.
 - Recommendation: Add the smallest proportional scope, confirmation,
