@@ -1,3 +1,12 @@
+> **Deprecated — archived on 2026-10-09.**
+> `agent-skill-checker` is retired. Its checking capability has been fully
+> absorbed into **Skill Creator King (SCK)**, which is actively maintained and
+> also covers Skill creation and usage-based reflection:
+> **https://github.com/Odinary-AI/skill-creator-king**
+> 本仓库已退役归档，检查能力已由 Skill Creator King 接替并提供持续维护。
+> This archive remains readable for reference and receives no further updates;
+> existing local copies keep working unchanged.
+
 # agent-skill-checker
 
 `agent-skill-checker` reviews one explicitly selected Agent Skill directory
